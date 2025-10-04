@@ -173,7 +173,7 @@ export default function RecipeDetailPage() {
               <h1 className="text-4xl font-bold text-gray-900 flex-grow">{recipe.title}</h1>
                   <div className="flex items-center space-x-2 ml-4">
                     {/* Edit Button - Only show if user owns the recipe */}
-                    {user && recipe.user_id === user.id && (
+                    {user && (recipe as any).user_id === user.id && (
                       <Link
                         href={`/edit/${recipe.id}`}
                         className="p-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"

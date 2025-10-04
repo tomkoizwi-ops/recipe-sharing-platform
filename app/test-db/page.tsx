@@ -6,13 +6,13 @@ import { useAuth } from '@/lib/auth/AuthProvider'
 
 export default function TestDatabasePage() {
   const { user } = useAuth()
-  const [results, setResults] = useState<any>({})
+  const [results, setResults] = useState<Record<string, unknown>>({})
   const [loading, setLoading] = useState(false)
   const supabase = createClient()
 
   const testTables = async () => {
     setLoading(true)
-    const testResults: any = {}
+    const testResults: Record<string, unknown> = {}
 
     try {
       // Test 1: Check if comments table exists

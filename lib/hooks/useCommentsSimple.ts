@@ -99,7 +99,7 @@ export function useCommentsSimple(recipeId: string) {
   }
 
   // Organize comments into threads
-  const organizeCommentsIntoThreads = (allComments: any[]): SimpleComment[] => {
+  const organizeCommentsIntoThreads = (allComments: Array<{ id: string; user_id: string; content: string; created_at: string; author_name?: string; parent_id?: string }>): SimpleComment[] => {
     const commentMap = new Map<string, SimpleComment>()
     const rootComments: SimpleComment[] = []
 
@@ -107,7 +107,9 @@ export function useCommentsSimple(recipeId: string) {
     allComments.forEach(comment => {
       commentMap.set(comment.id, {
         ...comment,
-        replies: []
+        replies: [],
+        recipe_id: (comment as any).recipe_id || '',
+        parent_id: (comment as any).parent_id || null
       })
     })
 

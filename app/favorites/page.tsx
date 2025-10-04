@@ -95,13 +95,28 @@ export default function FavoritesPage() {
       }
 
       // Transform the data to match our interface
-      const transformedData = data?.map(item => ({
-        ...item.recipes,
-        favorites: {
-          id: item.id,
-          created_at: item.created_at
+      const transformedData = data?.map(item => {
+        const recipe = Array.isArray(item.recipes) ? item.recipes[0] : item.recipes
+        const profile = Array.isArray(recipe?.profiles) ? recipe.profiles[0] : recipe?.profiles
+        return {
+          id: recipe?.id,
+          title: recipe?.title,
+          ingredients: recipe?.ingredients,
+          instructions: recipe?.instructions,
+          cooking_time: recipe?.cooking_time,
+          difficulty: recipe?.difficulty,
+          category: recipe?.category,
+          created_at: recipe?.created_at,
+          photo_url: recipe?.photo_url,
+          photo_alt_text: recipe?.photo_alt_text,
+          user_id: recipe?.user_id,
+          profiles: profile || { full_name: null, user_name: null, bio: null },
+          favorites: {
+            id: item.id,
+            created_at: item.created_at
+          }
         }
-      })) || []
+      }) || []
 
       setFavoriteRecipes(transformedData)
     } catch (err) {

@@ -12,14 +12,14 @@ interface CommentsSectionThreadedProps {
 }
 
 interface CommentProps {
-  comment: any
+  comment: { id: string; user_id: string; content: string; created_at: string; author_name?: string; replies?: Array<{ id: string; user_id: string; content: string; created_at: string; author_name?: string }> }
   recipeOwnerId: string | null
   getUserDisplayName: (userId: string) => string
   canDeleteComment: (userId: string) => boolean
   onDeleteComment: (commentId: string, authorName: string) => void
   onAddReply: (content: string, parentId: string) => Promise<any>
   submitting: boolean
-  user: any
+  user: { id: string; email?: string } | null
 }
 
 function CommentItem({ 
@@ -53,7 +53,7 @@ function CommentItem({
     setIsSubmittingReply(true)
     try {
       const result = await onAddReply(replyContent.trim(), comment.id)
-      if (result.success) {
+      if ((result as any).success) {
         setReplyContent('')
         setShowReplyForm(false)
       }
@@ -165,7 +165,7 @@ function CommentItem({
       {/* Replies */}
       {comment.replies && comment.replies.length > 0 && (
         <div className="mt-4 pl-4 border-l-2 border-gray-200 space-y-3">
-          {comment.replies.map((reply: any) => (
+          {comment.replies.map((reply: { id: string; user_id: string; content: string; created_at: string; author_name?: string }) => (
             <CommentItem
               key={reply.id}
               comment={reply}

@@ -111,7 +111,7 @@ export default function CommentsSection({ recipeId, className = '' }: CommentsSe
     })
   }
 
-  const CommentItem = ({ comment, isReply = false }: { comment: any, isReply?: boolean }) => {
+  const CommentItem = ({ comment, isReply = false }: { comment: { id: string; user_id: string; content: string; created_at: string; author_name?: string }, isReply?: boolean }) => {
     const isOwner = user && comment.user_id === user.id
     const isEditing = editingComment === comment.id
 
@@ -122,12 +122,12 @@ export default function CommentsSection({ recipeId, className = '' }: CommentsSe
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center space-x-2">
               <span className="font-medium text-gray-900">
-                {comment.profiles?.full_name || comment.profiles?.user_name || 'Anonymous'}
+                {(comment as any).profiles?.full_name || (comment as any).profiles?.user_name || comment.author_name || 'Anonymous'}
               </span>
               <span className="text-sm text-gray-500">
                 {formatDate(comment.created_at)}
               </span>
-              {comment.updated_at !== comment.created_at && (
+              {(comment as any).updated_at && (comment as any).updated_at !== comment.created_at && (
                 <span className="text-xs text-gray-400">(edited)</span>
               )}
             </div>
@@ -243,9 +243,9 @@ export default function CommentsSection({ recipeId, className = '' }: CommentsSe
         )}
 
         {/* Replies */}
-        {comment.replies && comment.replies.length > 0 && (
+        {(comment as any).replies && (comment as any).replies.length > 0 && (
           <div className="mt-2">
-            {comment.replies.map((reply: any) => (
+            {(comment as any).replies.map((reply: { id: string; user_id: string; content: string; created_at: string; author_name?: string }) => (
               <CommentItem key={reply.id} comment={reply} isReply={true} />
             ))}
           </div>
